@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inscription Pro</title>
+<link rel="stylesheet" href="css/styles.css">
+<script defer src="js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelector('form').onsubmit = (e) => {
+    e.preventDefault();
+    const data = {
+      email: document.getElementById('email').value,
+      password: document.getElementById('password').value,
+      company: document.getElementById('company').value,
+      siret: document.getElementById('siret').value,
+      address: document.getElementById('address').value,
+      phone: document.getElementById('phone').value,
+      website: document.getElementById('website').value
+    };
+    alert('Compte Pro créé: ' + data.company);
+    location.href = 'index.html';
+  };
+});
+</script>
+</head><body>
+<header class="header"><div class="container nav">
+  <div class="brand"><div class="logo"></div>Marketplace Pro</div>
+  <nav class="nav-links">
+    <a href="index.html">Accueil</a>
+    <a href="products.html">Produits</a>
+    <a href="cart.html">Panier (<span data-cart-count>0</span>)</a>
+    <a href="signup-pro.html">Inscription Pro</a>
+    <span data-auth-slot></span>
+  </nav>
+</div></header>
+
+<main class="container">
+  <h1>Inscription Pro</h1>
+  <form class="form">
+    <div class="input"><label>Email</label><input id="email" type="email" required></div>
+    <div class="input"><label>Mot de passe</label><input id="password" type="password" required></div>
+    <div class="input"><label>Nom de l’entreprise</label><input id="company" required></div>
+    <div class="input"><label>SIRET / Identifiant fiscal</label><input id="siret" required></div>
+    <div class="input"><label>Adresse</label><input id="address" required></div>
+    <div class="input"><label>Téléphone</label><input id="phone" required></div>
+    <div class="input"><label>Site web</label><input id="website"></div>
+    <button class="btn primary">Créer mon compte Pro</button>
+  </form>
+</main>
+
+<footer class="footer"><div class="container">Bienvenue aux vendeurs professionnels</div></footer>
+</body></html>

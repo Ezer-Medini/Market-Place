@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Détails du produit</title>
+<link rel="stylesheet" href="css/styles.css">
+<script defer src="js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const params = new URLSearchParams(location.search);
+  const id = Number(params.get('id'));
+  const data = await (await fetch('data/products.json')).json();
+  const p = data.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('title').textContent = p.title;
+  document.getElementById('price').textContent = formatPrice(p.price);
+  document.getElementById('img').src = p.image;
+  document.getElementById('desc').textContent = p.description;
+  document.getElementById('add').onclick = () => { Cart.add({ id: p.id, title: p.title, price: p.price, qty: 1 }); updateHeader(); alert('Ajouté au panier'); };
+});
+</script>
+</head><body>
+<header class="header"><div class="container nav">
+  <div class="brand"><div class="logo"></div>Marketplace Pro</div>
+  <nav class="nav-links">
+    <a href="index.html">Accueil</a>
+    <a href="products.html">Produits</a>
+    <a href="cart.html">Panier (<span data-cart-count>0</span>)</a>
+    <a href="contact.html">Contact</a>
+    <span data-auth-slot></span>
+  </nav>
+</div></header>
+
+<main class="container">
+  <div class="hero">
+    <div class="content">
+      <img id="img" alt="Produit">
+      <div>
+        <h1 id="title">Produit</h1>
+        <div id="price" class="price"></div>
+        <p id="desc" class="help"></p>
+        <button id="add" class="btn primary">Ajouter au panier</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer"><div class="container">Livraison rapide et suivi facile</div></footer>
+</body></html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirmation</title>
+<link rel="stylesheet" href="css/styles.css">
+<script defer src="js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const order = JSON.parse(localStorage.getItem('lastOrder') || 'null');
+  if (!order) return;
+  document.getElementById('id').textContent = order.id;
+  document.getElementById('total').textContent = formatPrice(order.total);
+  document.getElementById('date').textContent = new Date(order.date).toLocaleString('fr-FR');
+});
+</script>
+</head><body>
+<header class="header"><div class="container nav">
+  <div class="brand"><div class="logo"></div>Marketplace Pro</div>
+  <nav class="nav-links">
+    <a href="index.html">Accueil</a>
+    <a href="products.html">Produits</a>
+    <a href="cart.html">Panier (<span data-cart-count>0</span>)</a>
+    <a href="contact.html">Contact</a>
+    <span data-auth-slot></span>
+  </nav>
+</div></header>
+
+<main class="container">
+  <h1>Merci pour votre commande</h1>
+  <p>Commande <strong id="id"></strong> — Total <strong id="total"></strong></p>
+  <p class="help">Date: <span id="date"></span></p>
+  <a class="btn primary" href="products.html">Continuer vos achats</a>
+</main>
+
+<footer class="footer"><div class="container">Un email de confirmation vous a été envoyé</div></footer>
+</body></html>

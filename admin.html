@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin</title>
+<link rel="stylesheet" href="css/styles.css">
+<script defer src="js/app.js"></script>
+<script>
+let products = [];
+async function load() {
+  products = await (await fetch('data/products.json')).json();
+  render();
+}
+function render() {
+  const tbody = document.getElementById('admin-rows');
+  tbody.innerHTML = products.map(p => `
+    <tr>
+      <td>${p.id}</td>
+      <td>${p.title}</td>
+      <td>${p.category}</td>
+      <td>${formatPrice(p.price)}</td>
+      <td><button class="btn">Éditer</button> <button class="btn danger">Supprimer</button></td>
+    </tr>
+  `).join('');
+}
+document.addEventListener('DOMContentLoaded', load);
+</script>
+</head><body>
+<header class="header"><div class="container nav">
+  <div class="brand"><div class="logo"></div>Marketplace Pro</div>
+  <nav class="nav-links">
+    <a href="index.html">Accueil</a>
+    <a href="products.html">Produits</a>
+    <a href="cart.html">Panier (<span data-cart-count>0</span>)</a>
+    <a href="contact.html">Contact</a>
+    <span data-auth-slot></span>
+  </nav>
+</div></header>
+
+<main class="container">
+  <h1>Administration</h1>
+  <table class="table">
+    <thead><tr><th>ID</th><th>Titre</th><th>Catégorie</th><th>Prix</th><th>Actions</th></tr></thead>
+    <tbody id="admin-rows"></tbody>
+  </table>
+</main>
+
+<footer class="footer"><div class="container">Espace vendeur</div></footer>
+</body></html>

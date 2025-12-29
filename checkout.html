@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paiement</title>
+<link rel="stylesheet" href="css/styles.css">
+<script defer src="js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('order-total').textContent = formatPrice(Cart.total());
+  document.getElementById('pay').onclick = (e) => {
+    e.preventDefault();
+    if (Cart.get().length === 0) return alert('Panier vide');
+    // Mock paiement
+    const orderId = 'CMD-' + Math.floor(Math.random() * 1e6);
+    localStorage.setItem('lastOrder', JSON.stringify({ id: orderId, total: Cart.total(), date: new Date().toISOString() }));
+    Cart.clear();
+    location.href = 'order-confirmation.html';
+  };
+});
+</script>
+</head><body>
+<header class="header"><div class="container nav">
+  <div class="brand"><div class="logo"></div>Marketplace Pro</div>
+  <nav class="nav-links">
+    <a href="index.html">Accueil</a>
+    <a href="products.html">Produits</a>
+    <a href="cart.html">Panier (<span data-cart-count>0</span>)</a>
+    <a href="contact.html">Contact</a>
+    <span data-auth-slot></span>
+  </nav>
+</div></header>
+
+<main class="container">
+  <h1>Paiement</h1>
+  <form class="form">
+    <div class="input"><label>Nom complet</label><input required></div>
+    <div class="input"><label>Adresse</label><input required></div>
+    <div class="input"><label>Ville</label><input required></div>
+    <div class="input"><label>Code postal</label><input required></div>
+    <div class="input"><label>Numéro de carte</label><input required placeholder="•••• •••• •••• ••••"></div>
+    <div class="input"><label>Expiration</label><input required placeholder="MM/AA"></div>
+    <div class="input"><label>CVV</label><input required placeholder="•••"></div>
+    <div><strong>Total: <span id="order-total"></span></strong></div>
+    <button id="pay" class="btn primary">Payer</button>
+  </form>
+</main>
+
+<footer class="footer"><div class="container">Paiement sécurisé</div></footer>
+</body></html>

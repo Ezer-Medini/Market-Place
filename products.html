@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketplace Pro — Produits</title>
+<link rel="stylesheet" href="css/styles.css">
+<script defer src="js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const grid = document.getElementById('products');
+  const data = await (await fetch('data/products.json')).json();
+  grid.innerHTML = data.map(p => `
+    <article class="card">
+      <img src="${p.image}" alt="${p.title}">
+      <div class="body">
+        <div class="badge">${p.category}</div>
+        <h3>${p.title}</h3>
+        <div class="price">${formatPrice(p.price)}</div>
+        <div style="display:flex; gap:10px; margin-top:8px">
+          <a class="btn" href="product.html?id=${p.id}">Détails</a>
+          <button class="btn primary" onclick="Cart.add({id:${p.id}, title:'${p.title}', price:${p.price}, qty:1}); updateHeader();">Ajouter</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+});
+</script>
+</head><body>
+<header class="header"><div class="container nav">
+  <div class="brand"><div class="logo"></div>Marketplace Pro</div>
+  <nav class="nav-links">
+    <a href="index.html">Accueil</a>
+    <a href="products.html">Produits</a>
+    <a href="cart.html">Panier (<span data-cart-count>0</span>)</a>
+    <a href="contact.html">Contact</a>
+    <span data-auth-slot></span>
+  </nav>
+</div></header>
+
+<main class="container">
+  <h1>Produits</h1>
+  <div id="products" class="grid"></div>
+</main>
+
+<footer class="footer"><div class="container">Besoin d’aide ? <a href="contact.html">Contactez-nous</a></div></footer>
+</body></html>
